@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: bookstore-db
+  labels:
+    app.kubernetes.io/name: bookstore-db
+    security-tier: high

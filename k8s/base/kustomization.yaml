@@ -1,0 +1,24 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+# Namespaces
+- namespaces/bookstore-app.yaml
+- namespaces/bookstore-db.yaml
+
+# Secrets & Config
+- secret-app.yaml
+- secret-db.yaml
+- configmap.yaml
+
+# Storage
+- pvc.yaml
+
+# Deployments & Services
+- mysql-deployment.yaml
+- redis-deployment.yaml
+- backend-deployment.yaml
+- frontend-deployment.yaml
+
+# Networking
+- ingress.yaml
