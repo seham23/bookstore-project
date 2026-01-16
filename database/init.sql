@@ -16,8 +16,7 @@ CREATE TABLE IF NOT EXISTS books (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     INDEX idx_title (title),
-    INDEX idx_author (author),
-    INDEX idx_isbn (isbn)
+    INDEX idx_author (author)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- Insert sample data
@@ -34,7 +33,7 @@ ON DUPLICATE KEY UPDATE stock = stock;
 
 -- Create application user
 CREATE USER IF NOT EXISTS 'bookstore'@'%' IDENTIFIED BY 'bookstore123';
-GRANT ALL PRIVILEGES ON bookstore.* TO 'bookstore'@'%';
+GRANT SELECT, INSERT, UPDATE, DELETE ON bookstore.* TO 'bookstore'@'%';
 FLUSH PRIVILEGES;
 
 -- Verify setup

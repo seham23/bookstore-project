@@ -210,6 +210,10 @@ app.post('/api/books', async (req, res) => {
             return res.status(400).json({ error: 'Title, author, and ISBN are required' });
         }
 
+        if (price < 0 || stock < 0) {
+            return res.status(400).json({ error: 'Price and stock cannot be negative' });
+        }
+
         const [result] = await pool.query(
             'INSERT INTO books (title, author, isbn, price, stock) VALUES (?, ?, ?, ?, ?)',
             [title, author, isbn, price || 0, stock || 0]
@@ -243,6 +247,10 @@ app.put('/api/books/:id', async (req, res) => {
     try {
         const { title, author, isbn, price, stock } = req.body;
         const id = req.params.id;
+
+        if (price < 0 || stock < 0) {
+            return res.status(400).json({ error: 'Price and stock cannot be negative' });
+        }
 
         const [result] = await pool.query(
             'UPDATE books SET title = ?, author = ?, isbn = ?, price = ?, stock = ?, updated_at = NOW() WHERE id = ?',

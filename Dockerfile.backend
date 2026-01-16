@@ -1,21 +1,19 @@
 # STAGE 1: Build
-FROM node:20.11.0-alpine3.19 AS bulider 
+FROM node:20.11.0-alpine3.19 AS builder 
 WORKDIR /app
-COPY backend/package.json ./
-
-RUN npm ci --only=production && npm cache clean --force
+COPY backend/package*.json ./
+RUN npm ci --omit=dev
 
 # STAGE 2: Runtime
 FROM node:20.11.0-alpine3.19
 WORKDIR /app
 
-COPY --from=builder /app/node_modules ./node_modules
-COPY backend/ .
-
 RUN addgroup -g 1001 -S appuser && \
     adduser -S appuser -u 1001 -G appuser
-USER appuser
 
+COPY --from=builder --chown=appuser:appuser /app/node_modules ./node_modules
+COPY --chown=appuser:appuser backend/ .
+
+USER appuser
 EXPOSE 3000
 CMD ["node", "server.js"]
-
